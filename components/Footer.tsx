@@ -9,7 +9,7 @@ import { useStore } from "./State";
 export default function Footer({ year }: { year: number }) {
     const hu = useStore((state) => state.language === "hun");
     const [copied, setCopied] = useState(false);
-    const reset = useRef<ReturnType<typeof setTimeout>>();
+    const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const copyLabel = hu ? "E-mail-cím másolása" : "Copy email address";
 
     useEffect(() => () => clearTimeout(reset.current), []);

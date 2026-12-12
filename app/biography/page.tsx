@@ -22,7 +22,7 @@ export default function BiographyPage() {
                         alt={hu ? "Kelemen Hanna fekete-fehér portréja" : "Black-and-white portrait of Hanna Kelemen"}
                         sizes="(max-width: 640px) 100vw, (max-width: 960px) 38vw, 360px"
                         className="bio-portrait"
-                        priority
+                        preload
                     />
                     <a className="text-link" href={CV_URL} target="_blank" rel="noopener noreferrer">
                         {hu ? "Önéletrajz megtekintése" : "View acting CV"} <FiArrowUpRight aria-hidden="true" />

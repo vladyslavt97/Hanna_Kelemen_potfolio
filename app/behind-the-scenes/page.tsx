@@ -20,7 +20,7 @@ export default function BehindTheScenesPage() {
                     alt={hu ? "Kelemen Hanna Instagram-profilképe" : "Hanna Kelemen’s Instagram profile photo"}
                     className="social-avatar"
                     sizes="88px"
-                    priority
+                    preload
                 />
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="button button-primary">
                     @hanna_kelemen_ <FiArrowUpRight aria-hidden="true" />

@@ -36,7 +36,7 @@ export default function Home() {
                     src="/1.jpg"
                     alt={hu ? "Kelemen Hanna portréja" : "Portrait of Hanna Kelemen"}
                     sizes="(max-width: 720px) 100vw, (max-width: 1360px) 49vw, 630px"
-                    priority
+                    preload
                 />
             </section>
 

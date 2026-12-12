@@ -10,7 +10,7 @@ type Props = {
     alt: string;
     sizes: string;
     className?: string;
-    priority?: boolean;
+    preload?: boolean;
     unoptimized?: boolean;
     fit?: "cover" | "contain";
 };
@@ -19,7 +19,7 @@ export default function PortfolioImage(props: Props) {
     return <ImageFrame key={props.src} {...props} />;
 }
 
-function ImageFrame({ src, alt, sizes, className = "", priority, unoptimized, fit = "cover" }: Props) {
+function ImageFrame({ src, alt, sizes, className = "", preload, unoptimized, fit = "cover" }: Props) {
     const isHungarian = useStore((state) => state.language === "hun");
     const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -31,10 +31,10 @@ function ImageFrame({ src, alt, sizes, className = "", priority, unoptimized, fi
                     alt={alt}
                     fill
                     sizes={sizes}
-                    priority={priority}
+                    preload={preload}
                     unoptimized={unoptimized}
                     className={`media-image media-image--${fit}`}
-                    onLoadingComplete={() => setStatus("ready")}
+                    onLoad={() => setStatus("ready")}
                     onError={() => setStatus("error")}
                 />
             )}
