@@ -1,20 +1,24 @@
+"use client";
+
 import Link from "next/link";
 import LanguageSwitch from "./LanguageSwitch";
 import Navigation from "./Navigation";
+import { useStore } from "./State";
 
-type Props = {};
+export default function Header() {
+    const isHungarian = useStore((state) => state.language === "hun");
 
-export default function Header({}: Props) {
     return (
-        <header className="fixed inset-x-0 top-0 z-50 border-b border-rose-100/60 bg-white/80 backdrop-blur">
-            <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-                <Link
-                    href="/"
-                    className="text-xs font-semibold uppercase tracking-[0.3em] text-rose-500 sm:text-sm"
-                >
-                    Hanna Kelemen
+        <header className="site-header">
+            <div className="shell header-inner">
+                <a className="skip-link" href="#main-content">
+                    {isHungarian ? "Ugrás a tartalomra" : "Skip to content"}
+                </a>
+                <Link href="/" className="wordmark">
+                    <span className="wordmark-monogram" aria-hidden="true">HK</span>
+                    {isHungarian ? "Kelemen Hanna" : "Hanna Kelemen"}
                 </Link>
-                <div className="flex items-center gap-4">
+                <div className="header-controls">
                     <LanguageSwitch />
                     <Navigation />
                 </div>

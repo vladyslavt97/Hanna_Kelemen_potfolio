@@ -1,107 +1,58 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import { LuCopy } from "react-icons/lu";
+import { FiArrowUpRight, FiCheck, FiCopy, FiFacebook, FiHeart, FiInstagram } from "react-icons/fi";
+import { CONTACT_EMAIL, GLASGOW_FUNDRAISER, INSTAGRAM_URL } from "@/lib/portfolio";
 import { useStore } from "./State";
 
-type Props = {};
-
-interface LanguagesState {
-    language: string;
-    val: boolean;
-}
-
-const EMAIL = "hannakelemen1@gmail.com";
-
-export default function Footer({}: Props) {
-    const language = useStore((state: LanguagesState) => state.language);
-    const val = useStore((state: LanguagesState) => state.val);
+export default function Footer({ year }: { year: number }) {
+    const hu = useStore((state) => state.language === "hun");
     const [copied, setCopied] = useState(false);
+    const reset = useRef<ReturnType<typeof setTimeout>>();
+    const copyLabel = hu ? "E-mail-cím másolása" : "Copy email address";
 
-    const handleCopy = () => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-    };
+    useEffect(() => () => clearTimeout(reset.current), []);
 
     return (
-        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-3xl border border-rose-100 bg-white/80 px-6 py-6 shadow-xl backdrop-blur">
-                <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <footer className="site-footer">
+            <div className="shell">
+                <div className="footer-main">
                     <div>
-                        {val && (
-                            <p className="text-xs uppercase tracking-[0.4em] text-rose-300">
-                                {language === "eng"
-                                    ? "Get in touch"
-                                    : "Kapcsolatfelvétel"}
-                            </p>
-                        )}
-                        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm font-mono text-slate-600">
-                            <span>{EMAIL}</span>
-                            <CopyToClipboard text={EMAIL} onCopy={handleCopy}>
-                                <button
-                                    type="button"
-                                    className="inline-flex items-center gap-2 rounded-full border border-rose-100 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-rose-400 transition hover:border-rose-200 hover:text-rose-500"
-                                >
-                                    <LuCopy />
-                                    {copied
-                                        ? language === "hun"
-                                            ? "Másolva"
-                                            : "Copied!"
-                                        : language === "hun"
-                                          ? "Másolás"
-                                          : "Copy"}
+                        <h2>{hu ? "Kapcsolat" : "Find me"}</h2>
+                        <div className="footer-email">
+                            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                            <CopyToClipboard
+                                text={CONTACT_EMAIL}
+                                onCopy={(_, success) => {
+                                    if (!success) return;
+                                    setCopied(true);
+                                    clearTimeout(reset.current);
+                                    reset.current = setTimeout(() => setCopied(false), 1800);
+                                }}
+                            >
+                                <button type="button" className="icon-button" aria-label={copyLabel} title={copyLabel}>
+                                    {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
                                 </button>
                             </CopyToClipboard>
+                            <span className="sr-only" role="status">{copied && (hu ? "Másolva" : "Copied")}</span>
                         </div>
                     </div>
-
-                    <div className="flex items-center gap-4">
-                        <a
-                            href="https://www.instagram.com/hanna_kelemen_/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-100 bg-white/70 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200"
-                        >
-                            <Image
-                                width={22}
-                                height={22}
-                                src="/instagram.png"
-                                alt="Instagram"
-                                className="object-contain"
-                            />
+                    <div className="footer-socials" role="group" aria-label={hu ? "Közösségi oldalak" : "Social links"}>
+                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                            <FiInstagram aria-hidden="true" /> Instagram <FiArrowUpRight aria-hidden="true" />
                         </a>
-                        <a
-                            href="https://www.facebook.com/hanna.kelemen.71"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-100 bg-white/70 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200"
-                        >
-                            <Image
-                                width={22}
-                                height={22}
-                                src="/facebook.png"
-                                alt="Facebook"
-                                className="object-contain"
-                            />
+                        <a href="https://www.facebook.com/hanna.kelemen.71" target="_blank" rel="noopener noreferrer">
+                            <FiFacebook aria-hidden="true" /> Facebook <FiArrowUpRight aria-hidden="true" />
                         </a>
-                        <Link
-                            href="https://gofund.me/f4a57d59"
-                            target="_blank"
-                            className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-100 bg-white/70 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200"
-                        >
-                            <Image
-                                src="/gofundme.png"
-                                alt="GoFundMe"
-                                width={28}
-                                height={28}
-                                priority={true}
-                                className="object-contain"
-                            />
-                        </Link>
+                        {GLASGOW_FUNDRAISER.visible && (
+                            <a href={GLASGOW_FUNDRAISER.url} target="_blank" rel="noopener noreferrer">
+                                <FiHeart aria-hidden="true" /> GoFundMe <FiArrowUpRight aria-hidden="true" />
+                            </a>
+                        )}
                     </div>
                 </div>
+                <p className="footer-credit">© {year} {hu ? "Kelemen Hanna" : "Hanna Kelemen"}</p>
             </div>
         </footer>
     );

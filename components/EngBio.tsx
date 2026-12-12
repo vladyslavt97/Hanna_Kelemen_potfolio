@@ -1,91 +1,53 @@
-type Props = {};
+const theatre = [
+    ["Juliet", "Romeo and Juliet, Pest Hungarian Theatre", "Károly Eperjes"],
+    ["Cécile de Volanges", "Dangerous Liaisons, Operetta Theatre", "Csaba Kiss"],
+    ["Roxie Hart", "Chicago, Sopron Petőfi Theatre", "Károly Eperjes"],
+    ["Princess", "Stravinsky’s The Soldier’s Tale, national tour", "Tamás Ascher"],
+    ["Yasha", "The Cherry Orchard, Royal Conservatoire of Scotland", "Hugh Hodgart"],
+    ["Marian", "The Apples Family, Royal Conservatoire of Scotland", "Peter Collins"],
+];
 
-export default function EngBio({}: Props) {
-    const introduction = [
-        "I was born on May 19, 2003 in Kaposvár, in a family of musicians! My musical studies: I played the piano until 2016, in 2014 I won first place at the National Budapest Piano Competition.",
-        "Since 2016, I have been attending Margit Földessy‘s art school.",
-    ];
+const screen = [
+    ["Marika Ábel", "Almost a Bride, feature film", "József Pacskovszky"],
+    ["Piano Girl", "Those Who Stayed, feature film", "Barnabás Tóth"],
+    ["Csinszka", "Fading in the Embrace, theatre film at Madách Theatre", "Ádám Horgas"],
+    ["Zoé", "Caravan, short film", "Szonja Szabó"],
+    ["Vörös", "Who Are You, RTL+ series"],
+    ["Hanna", "What Are We Waiting For?, short film", "Márton Csukás"],
+    ["Orsi", "Orsi and Tensinham, short film", "Fanny Szilágyi"],
+    ["Franciska", "Falcons, short film", "Szonja Szabó"],
+    ["The Model", "Edge of the Horizon, Groove Armada music video", "Theano Kapareli"],
+    ["The Girl", "Hawlin, music video", "Dalma Franciska"],
+];
 
-    const actingRoles = [
-        "•⁠ ⁠Juliet - “Romeo and Juliet,” Pest Hungarian Theatre - Directed by Károly Eperjes",
-        "•⁠ ⁠Cécile de Volanges - “Dangerous Liaisons,” Operetta Theatre - Directed by Csaba Kiss",
-        "•⁠ ⁠Roxie Hart - “Chicago,” Sopron Petőfi Theatre - Directed by Károly Eperjes",
-        "•⁠ ⁠Princess - “Stravinsky: The Soldiers Tale” national tour - Directed by Tamás Ascher Film Roles",
-        "•⁠ ⁠Piano Girl - “Those Who Stayed” feature film - Directed by Barnabás Tóth",
-        "•⁠ ⁠Csinszka - “Fading in the Embrace,” theatre film at Madách Theatre - Directed by Ádám Horgas",
-        "•⁠ ⁠Zoé - “Caravan,” short film - Directed by Szonja Szabó •⁠ ⁠Vörös - “Who Are You” - series on RTL+",
-        "•⁠ ⁠Hanna - “What Are We Waiting For?” short film - Directed by Márton Csukás",
-        "•⁠ ⁠Orsi - “Orsi and Tensinham,” short film - Directed by Fanny Szilágyi",
-        "•⁠ ⁠Franciska - “Falcons,” short film - Directed by Szonja Szabó",
-        "•⁠ ⁠The Model - music video - Groove Armada, “Edge of the Horizon,” directed by Theano Kapareli",
-        "•⁠ ⁠The Girl - music video - “Hawlin,” directed by Dalma Franciska",
-    ];
-
-    const featureLead =
-        "First Leading Role in a Feature Film: •⁠ ⁠Lead Role: Marika Ábel - “Almost a Bride,” feature film - Directed by József Pacskovszky";
-
-    const latestWorks = [
-        "Latest works:",
-        "Nyina- Chekhov-Seagull -Enikő Eszenyi masterclass - Hungary, Csenger",
-        "Wife - Imre Kertész - Khaddis for an unborn child - 2 actors and 5 musicians, a tour of 10 performances in commemoration of the 80th anniversary of the Hungarian Holocaust.",
-    ];
-
-    const awards = [
-        "Yasha -The Cherry Orchard - RCS - Hugh Hodgart",
-        "Marian - The Apples Family - RCS - Peter Collins",
-        "most prestigious film award:",
-        "nomination for best actress in film- Mozgókép festival",
-    ];
-
-    const cardClass =
-        "rounded-[28px] border border-rose-100 bg-white/80 p-6 shadow-lg";
-
+export default function EngBio() {
     return (
-        <div className="space-y-6 text-slate-700">
-            <section className={cardClass}>
-                <div className="space-y-4 text-base leading-relaxed">
-                    {introduction.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                    ))}
-                </div>
+        <div className="bio-text">
+            <section className="bio-intro">
+                <h2>From music to acting</h2>
+                <p>Hanna was born in Kaposvár on 19 May 2003 into a family of musicians. She won first place at the National Budapest Piano Competition in 2014 and began studying at Margit Földessy’s art school in 2016.</p>
+                <p>Her first leading role in a feature film was Marika Ábel in József Pacskovszky’s <cite>Almost a Bride</cite>. She received a best actress nomination at the Mozgókép Festival.</p>
             </section>
-
-            <section className={cardClass}>
-                <h3 className="text-lg font-semibold text-rose-500">
-                    Hanna Kelemen Acting History
-                </h3>
-                <p className="mt-4 text-sm uppercase tracking-[0.4em] text-rose-300">
-                    Roles from 2019-2023 in Theatres and Films: Theatre
-                </p>
-                <ul className="mt-4 space-y-3 text-base leading-relaxed">
-                    {actingRoles.map((role) => (
-                        <li key={role}>{role}</li>
-                    ))}
-                </ul>
-            </section>
-
-            <section className="grid gap-6 md:grid-cols-2">
-                <article className={cardClass}>
-                    <p className="text-base leading-relaxed">{featureLead}</p>
-                </article>
-                <article className={cardClass}>
-                    <div className="space-y-3 text-base leading-relaxed">
-                        {latestWorks.map((item) => (
-                            <p key={item}>{item}</p>
+            {[
+                { title: "Theatre credits", credits: theatre },
+                { title: "Screen credits", credits: screen },
+            ].map(({ title, credits }) => (
+                <section key={title}>
+                    <h2>{title}</h2>
+                    <dl className="credits-list">
+                        {credits.map(([role, production, director]) => (
+                            <div key={role}>
+                                <dt>{role}</dt>
+                                <dd>{production}{director && <span>Directed by {director}</span>}</dd>
+                            </div>
                         ))}
-                    </div>
-                </article>
-            </section>
-
-            <section className={cardClass}>
-                <h3 className="text-lg font-semibold text-rose-500">
-                    Most prestigious film award:
-                </h3>
-                <ul className="mt-4 space-y-3 text-base leading-relaxed">
-                    {awards.map((award) => (
-                        <li key={award}>{award}</li>
-                    ))}
-                </ul>
+                    </dl>
+                </section>
+            ))}
+            <section>
+                <h2>Other stage work</h2>
+                <p>Hanna played Nina in Chekhov’s <cite>The Seagull</cite> at Enikő Eszenyi’s masterclass in Csenger, Hungary.</p>
+                <p>She played the Wife in Imre Kertész’s <cite>Kaddish for an Unborn Child</cite>, a ten-performance tour with two actors and five musicians commemorating the 80th anniversary of the Hungarian Holocaust.</p>
             </section>
         </div>
     );

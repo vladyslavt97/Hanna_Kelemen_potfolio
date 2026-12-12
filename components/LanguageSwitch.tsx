@@ -1,58 +1,59 @@
 "use client";
+
 import { useEffect } from "react";
-import { useStore } from "./State";
+import { useStore, type Language } from "./State";
 
-type Props = {};
+const storageKey = "hanna-portfolio-language";
+const options = [
+    { value: "eng", label: "EN", name: "English", lang: "en" },
+    { value: "hun", label: "HU", name: "Magyar", lang: "hu" },
+] as const;
 
-interface LanguagesState {
-    language: string;
-    setLanguage: (language: string) => void;
-    setLoaded: (val: boolean) => void;
-}
-
-export default function LanguageSwitch({}: Props) {
-    const language = useStore((state: LanguagesState) => state.language);
-    const setLanguage = useStore(
-        (state: LanguagesState) => state.setLanguage
-    );
-    const setLoaded = useStore((state: LanguagesState) => state.setLoaded);
+export default function LanguageSwitch() {
+    const language = useStore((state) => state.language);
+    const setLanguage = useStore((state) => state.setLanguage);
 
     useEffect(() => {
-        const browserLanguage =
-            typeof window !== "undefined" ? navigator.language : "";
-        setLoaded(true);
-        if (browserLanguage.toLowerCase().includes("hu")) {
-            setLanguage("hun");
-        } else {
-            setLanguage("eng");
+        let preference: string | null = null;
+        try {
+            preference = window.localStorage.getItem(storageKey);
+        } catch {
+            // Language selection is also available when browser storage is disabled.
         }
-    }, [setLanguage, setLoaded]);
+        if (preference === "eng" || preference === "hun") {
+            setLanguage(preference);
+        } else if (navigator.language.toLowerCase().split("-")[0] === "hu") {
+            setLanguage("hun");
+        }
+    }, [setLanguage]);
 
-    const options = [
-        { value: "hun", label: "HUN" },
-        { value: "eng", label: "ENG" },
-    ] as const;
+    useEffect(() => {
+        document.documentElement.lang = language === "hun" ? "hu" : "en";
+    }, [language]);
+
+    function chooseLanguage(value: Language) {
+        setLanguage(value);
+        try {
+            window.localStorage.setItem(storageKey, value);
+        } catch {
+            // The chosen language still applies to the current session.
+        }
+    }
 
     return (
-        <div className="flex overflow-hidden rounded-full border border-rose-100 bg-white/80 text-[10px] font-semibold uppercase tracking-widest shadow-sm sm:text-xs">
-            {options.map((option) => {
-                const isActive = language === option.value;
-                return (
-                    <button
-                        key={option.value}
-                        type="button"
-                        aria-pressed={isActive}
-                        onClick={() => setLanguage(option.value)}
-                        className={`px-3 py-1 transition ${
-                            isActive
-                                ? "bg-gradient-to-r from-rose-500 to-orange-400 text-white"
-                                : "text-rose-400 hover:text-rose-500"
-                        }`}
-                    >
-                        {option.label}
-                    </button>
-                );
-            })}
+        <div className="language-switch" role="group" aria-label={language === "hun" ? "Nyelv" : "Language"}>
+            {options.map((option) => (
+                <button
+                    key={option.value}
+                    type="button"
+                    lang={option.lang}
+                    aria-label={option.name}
+                    aria-pressed={language === option.value}
+                    onClick={() => chooseLanguage(option.value)}
+                >
+                    {option.label}
+                </button>
+            ))}
         </div>
     );
 }

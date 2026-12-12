@@ -1,10 +1,13 @@
-import {create} from 'zustand';
+import { create } from "zustand";
 
-export const useStore = create<any>((set: any) => ({
-  open: false,
-  setOpen: (openNavigation: boolean)=> set({ open: openNavigation }),
-  language: "hun",
-  setLanguage: (languageIncoming: string)=> set({ language: languageIncoming }),
-  val: false,
-  setLoaded: (valIncoming: boolean)=> set({ val: valIncoming })
+export type Language = "eng" | "hun";
+
+type SiteState = {
+    language: Language;
+    setLanguage: (language: Language) => void;
+};
+
+export const useStore = create<SiteState>((set) => ({
+    language: "eng",
+    setLanguage: (language) => set({ language }),
 }));

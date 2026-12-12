@@ -1,161 +1,98 @@
 "use client";
-import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
+import { CONTACT_EMAIL } from "@/lib/portfolio";
 import { useStore } from "./State";
 
-type Props = {};
-
-interface NavigationState {
-    open: boolean;
-    setOpen: (open: boolean) => void;
-}
-
-interface LanguageState {
-    language: string;
-}
-
-const NAV_LINKS = [
-    {
-        href: "/",
-        label: {
-            hun: "Kezdőlap",
-            eng: "Home",
-        },
-    },
-    {
-        href: "/biography",
-        label: {
-            hun: "Életrajz",
-            eng: "Biography",
-        },
-    },
-    {
-        href: "/gallery",
-        label: {
-            hun: "Képtár",
-            eng: "Gallery",
-        },
-    },
-    {
-        href: "/videos",
-        label: {
-            hun: "Videók",
-            eng: "Videos",
-        },
-    },
+const links = [
+    { href: "/", eng: "Home", hun: "Kezdőlap" },
+    { href: "/biography", eng: "Biography", hun: "Életrajz" },
+    { href: "/gallery", eng: "Gallery", hun: "Galéria" },
+    { href: "/videos", eng: "Videos", hun: "Videók" },
 ] as const;
 
-export default function Navigation({}: Props) {
+export default function Navigation() {
+    const language = useStore((state) => state.language);
     const pathname = usePathname();
-    const language = useStore((state: LanguageState) => state.language);
-    const open = useStore((state: NavigationState) => state.open);
-    const setOpen = useStore((state: NavigationState) => state.setOpen);
+    const drawer = useRef<HTMLDialogElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const closeButton = useRef<HTMLButtonElement>(null);
+    const lastPath = useRef(pathname);
+    const isHungarian = language === "hun";
 
-    const toggle = () => setOpen(!open);
-    const closeMenu = () => setOpen(false);
+    useEffect(() => {
+        if (lastPath.current !== pathname) {
+            if (drawer.current?.open) drawer.current.close();
+            lastPath.current = pathname;
+        }
+    }, [pathname]);
 
     return (
         <>
             <button
+                ref={trigger}
                 type="button"
-                className="relative inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-rose-100 bg-white/80 shadow-sm transition hover:border-rose-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-                onClick={toggle}
-                aria-expanded={open}
-                aria-label={open ? "Close navigation" : "Open navigation"}
+                className="menu-trigger"
+                aria-haspopup="dialog"
+                aria-controls="site-menu"
+                onClick={() => {
+                    drawer.current?.showModal();
+                    closeButton.current?.focus();
+                }}
             >
-                <span
-                    className={`h-0.5 w-5 rounded-full bg-rose-500 transition-transform ${
-                        open ? "translate-y-1.5 rotate-45" : ""
-                    }`}
-                />
-                <span
-                    className={`h-0.5 w-4 rounded-full bg-rose-500 transition-all ${
-                        open ? "opacity-0" : ""
-                    }`}
-                />
-                <span
-                    className={`h-0.5 w-5 rounded-full bg-rose-500 transition-transform ${
-                        open ? "-translate-y-1.5 -rotate-45" : ""
-                    }`}
-                />
+                {isHungarian ? "Menü" : "Menu"}
+                <FiMenu aria-hidden="true" />
             </button>
-
-            <AnimatePresence>
-                {open && (
-                    <motion.div
-                        className="fixed inset-0 z-40 bg-gradient-to-br from-rose-600 via-fuchsia-600 to-slate-900 text-white"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={closeMenu}
-                    >
-                        <motion.div
-                            initial={{ y: 40, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            exit={{ y: 40, opacity: 0 }}
-                            transition={{ duration: 0.35 }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="flex h-full flex-col px-8 py-10"
+            <dialog
+                ref={drawer}
+                id="site-menu"
+                className="site-menu"
+                aria-labelledby="site-menu-title"
+                onClose={() => trigger.current?.focus({ preventScroll: true })}
+                onClick={(event) => {
+                    if (event.target === event.currentTarget) drawer.current?.close();
+                }}
+            >
+                <div className="site-menu-inner">
+                    <div className="site-menu-top">
+                        <h2 className="eyebrow" id="site-menu-title">
+                            {isHungarian ? "Menü" : "Menu"}
+                        </h2>
+                        <button
+                            ref={closeButton}
+                            type="button"
+                            className="icon-button"
+                            aria-label={isHungarian ? "Menü bezárása" : "Close menu"}
+                            onClick={() => drawer.current?.close()}
                         >
-                            <div className="flex items-center justify-between">
-                                <p className="text-xs uppercase tracking-[0.6em] text-white/70">
-                                    {language === "hun" ? "Menü" : "Menu"}
-                                </p>
-                                <button
-                                    type="button"
-                                    onClick={closeMenu}
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-lg"
-                                    aria-label="Close navigation"
-                                >
-                                    ×
-                                </button>
-                            </div>
-                            <div className="mt-12 flex flex-col gap-6 text-3xl font-semibold">
-                                {NAV_LINKS.map((item, index) => {
-                                    const isActive = pathname === item.href;
-                                    return (
-                                        <motion.div
-                                            key={item.href}
-                                            initial={{ opacity: 0, x: 40 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{
-                                                delay: 0.08 * index,
-                                                duration: 0.3,
-                                            }}
-                                        >
-                                            <Link
-                                                href={item.href}
-                                                onClick={closeMenu}
-                                                className={`flex items-center justify-between rounded-2xl px-3 py-2 transition ${
-                                                    isActive
-                                                        ? "text-white"
-                                                        : "text-white/70 hover:text-white"
-                                                }`}
-                                            >
-                                                {language === "hun"
-                                                    ? item.label.hun
-                                                    : item.label.eng}
-                                                <span
-                                                    aria-hidden
-                                                    className="text-base"
-                                                >
-                                                    ↗
-                                                </span>
-                                            </Link>
-                                        </motion.div>
-                                    );
-                                })}
-                            </div>
-                            <div className="mt-auto text-sm text-white/70">
-                                <p>
-                                    © {new Date().getFullYear()} Hanna Kelemen
-                                </p>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                            <FiX aria-hidden="true" />
+                        </button>
+                    </div>
+                    <nav aria-labelledby="site-menu-title">
+                        {links.map((link) => (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                aria-current={pathname === link.href ? "page" : undefined}
+                                onClick={(event) => {
+                                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                                        drawer.current?.close();
+                                    }
+                                }}
+                            >
+                                {link[language]}
+                                <FiArrowUpRight aria-hidden="true" />
+                            </Link>
+                        ))}
+                    </nav>
+                    <a className="site-menu-contact" href={`mailto:${CONTACT_EMAIL}`}>
+                        {CONTACT_EMAIL} <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                </div>
+            </dialog>
         </>
     );
 }
